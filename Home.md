@@ -38,4 +38,4 @@ However, `host`, `user` and `api_token` can also be set via ENV variable.
 
 ### lookup plugins
 
-* [`password`](passwords) - read-out [passwords](https://apps.nextcloud.com/apps/passwords)
+* [`passwords`](passwords) - read-out [passwords](https://apps.nextcloud.com/apps/passwords)
