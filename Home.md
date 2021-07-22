@@ -31,7 +31,7 @@ However, `host`, `user` and `api_token` can also be set via ENV variable.
 
 * [`file`](file) - download, upload and delete files
 * [`talk`](talk) - post messages in conversations
-* [`user`](user) - maintain nextcloud users
+* [`user_info`](user_info) - list nextcloud users
 * [`password`](password) - create, update and delete [passwords](https://apps.nextcloud.com/apps/passwords)
 * [`password_info`](password_info) - read-out [passwords](https://apps.nextcloud.com/apps/passwords) details
 
