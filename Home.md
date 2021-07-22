@@ -1,5 +1,10 @@
 # markuman.nextcloud
 
+### Install
+
+`ansible-galaxy collection install markuman.nextcloud`
+
+
 ### Authentication
 
 Evey module and plugin supports the following parameters for authentication and communication with your nextcloud instance.
