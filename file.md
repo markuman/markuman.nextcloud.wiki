@@ -3,6 +3,22 @@
 
 The `file` module supports also `access_token` as an alias for `api_token`, to be closer on ansible S3 module.
 
+**overwrite:** parameter is handling what happen when the file already exist.
+
+`overwrite: always` is the default!
+
+| `overwrite` parameter value | desc |
+| --- | --- |
+| always | The file in destination will always be overwritten |
+| different | The file in destination will be overwritten when the md5sum differs from source |
+| different_size | The file in destination will be overwritten when its size differs from source |
+| never | The file in destination will never be overwritten |
+
+
+`different` is base on md5sum. In that case, the file will be downloaded, keep in memory for comparison and write to destination in case it's different.  
+Therefore it might be not practical for very large files!
+
+
 **mode: get**
 ```yml
 - name: fetch file from nextcloud
@@ -10,11 +26,8 @@ The `file` module supports also `access_token` as an alias for `api_token`, to b
     mode: get
     src: anythingeverything.jpg
     dest: /tmp/anythingeverything.jpg
-    overwritten: different # 'always' is the default. 'never' is an option too.
 ```
 
-`different` is base on md5sum. In that case, the file will be downloaded, keep in memory for comparison and write to destination in case it's different.  
-Therefore it might be not practical for very large files!
 
 **mode: delete**
 
@@ -29,7 +42,7 @@ CAUTION ⚠ removes files and folders - recursive!
 
 **mode: put**
 
-Currently there is no check if file exists. It will always overwrite the file!
+Available `overwrite` parameters for put mode are: `never`, `always`, `different_size`
 
 ```yml
 - name: upload file on nextcloud
