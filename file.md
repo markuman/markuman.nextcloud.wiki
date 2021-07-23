@@ -1,7 +1,8 @@
 ## `markuman.nextcloud.file`
 
 
-The `file` module supports also `access_token` as an alias for `api_token`, to be closer on ansible S3 module.
+The `file` module supports also `access_token` as an alias for `api_token`, to be closer on ansible S3 module.  
+The `file` module supports also `check_mode: yes` parameter.
 
 **overwrite:** parameter is handling what happen when the file already exist.
 
@@ -31,13 +32,22 @@ Therefore it might be not practical for very large files!
 
 **mode: delete**
 
-CAUTION ⚠ removes files and folders - recursive!
 
 ```yml
 - name: delete file on nextcloud
   markuman.nextcloud.file:
     mode: delete
     src: bla.docx
+```
+
+To delete a folder (_recursively_), you can use the extra parameter `delete_recursively: yes` (default is `no`)
+
+```yml
+- name: delete file on nextcloud
+  markuman.nextcloud.file:
+    mode: delete
+    src: Photos
+    delete_recursively: yes
 ```
 
 **mode: put**
