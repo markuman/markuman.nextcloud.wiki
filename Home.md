@@ -46,3 +46,8 @@ However, `host`, `user` and `api_token` can also be set via ENV variable.
 
 * [`passwords`](passwords) - read-out [passwords](https://apps.nextcloud.com/apps/passwords)
 * [`generate_password`](generate_password) - receive random generated random password from [passwords](https://apps.nextcloud.com/apps/passwords)
+
+
+## Developing / Testing / Hacking
+
+* [development](development)
