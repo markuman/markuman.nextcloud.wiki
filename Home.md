@@ -11,7 +11,7 @@ Evey module and plugin supports the following parameters for authentication and 
 
 ```yml
   module_defaults:
-    markuman.nextcloud:
+    markuman.nextcloud.file:
       host: localhost
       user: ansible
       api_token: nextcloud_collection
