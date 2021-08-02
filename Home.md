@@ -4,6 +4,10 @@
 
 `ansible-galaxy collection install markuman.nextcloud`
 
+##### requirements:
+
+* ansible >= 2.9.6 
+
 
 ### Authentication
 
