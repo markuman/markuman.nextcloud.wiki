@@ -1,0 +1,1 @@
+Requires addition ENV variable `NEXTCLOUD_TALK_CHANNEL`
