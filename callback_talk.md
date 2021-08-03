@@ -9,3 +9,5 @@ NEXTCLOUD_TOKEN=nextcloud_collection \
 NEXTCLOUD_TALK_CALLBACK_CHANNEL=jb6egcd4 \
 ansible-playbook dev.yml
 ```
+
+Benefits: You can instantly creating issues from failing tasks in Nextcloud Deck or Nextcloud Tasks from Talk.
