@@ -29,6 +29,7 @@ However, `host`, `user` and `api_token` can also be set via ENV variable.
 | `host` | `NEXTCLOUD_HOST` |
 | `user` | `NEXTCLOUD_USER` |
 | `api_token` | `NEXTCLOUD_TOKEN` |
+| `ssl_mode` | `NEXTCLOUD_SSL_MODE` |
 
 
 ##### ssl_mode
