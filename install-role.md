@@ -7,7 +7,12 @@ Furthermore it depends on [`devsec.hardening`](https://github.com/dev-sec/ansibl
 * nginx
 * mariadb
 
-Furthermore it setups UFW and a valid letsencrypt Certificate.
+And it does even more:
+
+* setup ufw
+* setup letsencrypt with TLSv1.3 in nginx
+* configured smooth preview settings for nextcloud gallery app and preview generator
+* installs and enables bruteforce protection out of the box
 
 ###### out of scope
 
