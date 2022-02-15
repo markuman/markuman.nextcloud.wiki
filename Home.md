@@ -57,6 +57,10 @@ However, `host`, `user` and `api_token` can also be set via ENV variable.
 
 * [`talk`](callback_talk) - writes playbook output to a nextcloud talk conversation
 
+### Install Role
+
+* Role [`markuman.nextcloud`](install_role) - to install nextcloud
+
 ## Developing / Testing / Hacking
 
 * [development](development)
