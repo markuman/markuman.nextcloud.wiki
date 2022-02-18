@@ -59,7 +59,7 @@ However, `host`, `user` and `api_token` can also be set via ENV variable.
 
 ### Install Role
 
-* Role [`markuman.nextcloud`](install_role) - to install nextcloud
+* Role [`markuman.nextcloud`](install-role) - to install nextcloud
 
 ## Developing / Testing / Hacking
 
