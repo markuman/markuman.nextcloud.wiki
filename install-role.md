@@ -65,3 +65,23 @@ My personal recommendation is
   roles:
     - markuman.nextcloud
 ```
+
+### settings based on usage
+
+There are some settings that needs to be adjust/increased, based on the useage of your nextcloud.
+
+```
+# /etc/php/7.4/fpm/pool.d/www.conf
+pm.max_children = 120
+pm.start_servers = 12
+pm.min_spare_servers = 6
+pm.max_spare_servers = 18
+
+# /etc/php/7.4/fpm/php.ini
+opcache.interned_strings_buffer=16
+
+# /etc/mysql/mariadb.conf.d/50-server.cnf
+innodb_buffer_pool_size = 512M
+```
+
+However, you can start with the roles defaults in increase it by time if necessary.
