@@ -35,8 +35,8 @@ However, using this role, you should at least provide
 
 My personal recommendation is
 
-* >= 2 Cores
-* >= 4 GB Mempry
+* \>= 2 Cores
+* \>= 4 GB Mempry
 
 ...the more the better ;)
 
