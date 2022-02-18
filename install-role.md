@@ -1,16 +1,15 @@
 ## `markuman.nextcloud`
 
-This installation role supports only Ubuntu 20.04 LTS atm.  
-Furthermore it depends on [`devsec.hardening`](https://github.com/dev-sec/ansible-collection-hardening) collection that is applied on
+This ansible installation role supports only Ubuntu 20.04 LTS atm.  
+Furthermore it depends on ansible [`devsec.hardening`](https://github.com/dev-sec/ansible-collection-hardening) collection that is applied on
 * ssh
 * os
-* nginx
 * mariadb
 
 And it does even more:
 
 * setup ufw
-* setup letsencrypt with TLSv1.3 in nginx
+* setup letsencrypt with TLSv1.3 in caddy
 * configured smooth preview settings for nextcloud gallery app and preview generator
 * installs and enables bruteforce protection out of the box
 
@@ -18,7 +17,7 @@ And it does even more:
 
 This role does not cover
 * Other distributions
-* apache
+* apache, nginx
 * postgres
 * nextcloud talk related (_coturn, high performance backend_)
 
@@ -29,10 +28,15 @@ This role does not cover
 
 **hardware recommendations**
 
-Basically 1 Core and 512MB are sufficient to serve a nextcloud. And it heavily depends on its usage if it is sufficient.  
+Basically 1 Core and 512MB are sufficient to serve a nextcloud. And it heavily depends on its usage if it is sufficient or not.  
 However, using this role, you should at least provide
 * 1 Core
 * 2 GB Memory
+
+My personal recommendation is
+
+* >= 2 Cores
+* >= 4 GB Mempry
 
 ...the more the better ;)
 
