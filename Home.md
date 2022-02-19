@@ -6,12 +6,12 @@
 
 ##### requirements:
 
-* ansible >= 2.9.6 
+* ansible >= 2.9.10 
 
 
 ### Authentication
 
-Evey module and plugin supports the following parameters for authentication and communication with your nextcloud instance.
+Every module and plugin supports the following parameters for authentication and communication with your nextcloud instance.
 
 ```yml
   module_defaults:
