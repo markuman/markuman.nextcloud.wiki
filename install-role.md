@@ -29,11 +29,7 @@ This role does not cover
 **hardware recommendations**
 
 Basically 1 Core and 512MB are sufficient to serve a nextcloud. And it heavily depends on its usage if it is sufficient or not.  
-However, using this role, you should at least provide
-* 1 Core
-* 2 GB Memory
-
-My personal recommendation is
+That might be also sufficient for this installation role. However, **my personal recommendations are**:
 
 * \>= 2 Cores
 * \>= 4 GB Mempry
@@ -85,3 +81,39 @@ innodb_buffer_pool_size = 512M
 ```
 
 However, you can start with the roles defaults in increase it by time if necessary.
+
+# Summary
+
+## Firewall Settings
+
+| Direction | Port |
+| --- | --- |
+| IN | 22 (SSH Rate Limit) |
+| IN | 80 (HTTP) |
+| IN | 443 (HTTPS) |
+| OUT | 22 (SSH) |
+| OUT | 53 (DNS) |
+| OUT | 123 (NTP) |
+| OUT | 80 (HTTP) |
+| OUT | 443 (HTTPS) |
+| OUT | 465 (TLS SMTP) |
+| OUT | 993 (TLS IMAP) |
+
+## Role Parameters
+
+| Variale Name | Required | Default Value |
+| --- | --- | --- |
+| `ubuntu_nextcloud_user` | yes | |
+| `ubuntu_nextcloud_user_ssh_key_location` | yes | |
+| `nextcloud_fqdn` | yes | |
+| `lets_encrypt_mail` | yes | |
+| `mariadb_root_password` | yes | |
+| `nextcloud_db_password` | yes | |
+| `nextcloud_admin_user` | yes | |
+| `nextcloud_admin_password` | yes | |
+| `pm.max_children`| no | 120 |
+| `pm.start_servers` | no | 12 |
+| `pm.min_spare_servers` | no | 6 |
+| `pm.max_spare_servers` | no | 18 |
+| `opcache.interned_strings_buffer`| no | 16 |
+| `innodb_buffer_pool_size` | no | 512M |
