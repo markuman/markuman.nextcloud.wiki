@@ -29,7 +29,7 @@ This role does not cover
 **hardware recommendations**
 
 Basically 1 Core and 512MB are sufficient to serve a nextcloud. And it heavily depends on its usage if it is sufficient or not.  
-That might be also sufficient for this installation role. However, **my personal recommendations are**:
+That might be also sufficient for this installation role. However, **the recommendations for this role are at least**:
 
 * \>= 2 Cores
 * \>= 4 GB Mempry
@@ -111,9 +111,9 @@ However, you can start with the roles defaults in increase it by time if necessa
 | `nextcloud_db_password` | yes | |
 | `nextcloud_admin_user` | yes | |
 | `nextcloud_admin_password` | yes | |
-| `pm.max_children`| no | 120 |
-| `pm.start_servers` | no | 12 |
-| `pm.min_spare_servers` | no | 6 |
-| `pm.max_spare_servers` | no | 18 |
+| `php_fpm.max_children`| no | 120 |
+| `php_fpm.start_servers` | no | 12 |
+| `php_fpm.min_spare_servers` | no | 6 |
+| `php_fpm.max_spare_servers` | no | 18 |
 | `opcache.interned_strings_buffer`| no | 16 |
 | `innodb_buffer_pool_size` | no | 512M |
