@@ -99,7 +99,7 @@ However, you can start with the roles defaults in increase it by time if necessa
 | OUT | 465 (TLS SMTP) |
 | OUT | 993 (TLS IMAP) |
 
-## Role Parameters
+## Role Variables
 
 | Variale Name | Required | Default Value |
 | --- | --- | --- |
