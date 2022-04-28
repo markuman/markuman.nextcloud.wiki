@@ -1,5 +1,12 @@
 ## `markuman.nextcloud`
 
+
+| Collection Version | Supported OS | Nextcloud Version |
+| --- | --- | --- |
+| 9 | Ubuntu 20.04 | 23 |
+| 10 | Ubuntu 22.04 | >= 24 |
+
+
 This ansible installation role supports only Ubuntu 20.04 LTS atm.  
 Furthermore it depends on ansible [`devsec.hardening`](https://github.com/dev-sec/ansible-collection-hardening) collection that is applied on
 * ssh
