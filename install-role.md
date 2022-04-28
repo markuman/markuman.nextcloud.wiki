@@ -59,7 +59,7 @@ That might be also sufficient for this installation role. However, **the recomme
     nextcloud_admin_password: some_strong_password
 
   roles:
-    - markuman.nextcloud
+    - markuman.nextcloud.nextcloud
 ```
 
 ### settings based on usage
