@@ -1,10 +1,10 @@
 ## `markuman.nextcloud`
 
 
-| Collection Version | Supported OS | Nextcloud Version |
-| --- | --- | --- |
-| 9 | Ubuntu 20.04 | 23 |
-| 10 | Ubuntu 22.04 | >= 24 |
+| Collection Version | Supported OS | Nextcloud Version | EOL |
+| --- | --- | --- | --- |
+| 9 | Ubuntu 20.04 | 23 | 2022.12 |
+| 10 | Ubuntu 22.04 | >= 24 | TBA |
 
 
 This ansible installation role supports only Ubuntu 20.04 LTS atm.  
