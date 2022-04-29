@@ -1,4 +1,4 @@
-## `markuman.nextcloud`
+## `markuman.nextcloud.nextcloud`
 
 
 | Collection Version | Supported OS | Nextcloud Version | EOL |
@@ -113,6 +113,7 @@ However, you can start with the roles defaults in increase it by time if necessa
 | `ubuntu_nextcloud_user` | yes | |
 | `ubuntu_nextcloud_user_ssh_key_location` | yes | |
 | `nextcloud_fqdn` | yes | |
+| `install_talk` | no | `yes` |
 | `lets_encrypt_mail` | yes | |
 | `mariadb_root_password` | yes | |
 | `nextcloud_db_password` | yes | |
