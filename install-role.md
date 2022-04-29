@@ -19,6 +19,7 @@ And it does even more:
 * setup letsencrypt with TLSv1.3 in caddy
 * configured smooth preview settings for nextcloud gallery app and preview generator
 * installs and enables bruteforce protection out of the box
+* setup nextcloud talk with coturn
 
 ###### out of scope
 
@@ -26,7 +27,6 @@ This role does not cover
 * Other distributions
 * apache, nginx
 * postgres
-* nextcloud talk related (_coturn, high performance backend_)
 
 ### requirements
 
@@ -38,8 +38,8 @@ This role does not cover
 Basically 1 Core and 512MB are sufficient to serve a nextcloud. And it heavily depends on its usage if it is sufficient or not.  
 That might be also sufficient for this installation role. However, **the recommendations for this role are at least**:
 
-* \>= 2 Cores
-* \>= 4 GB Mempry
+* \>= 1 Core
+* \>= 2 GB Mempry
 
 ...the more the better ;)
 
@@ -71,7 +71,7 @@ That might be also sufficient for this installation role. However, **the recomme
 
 ### settings based on usage
 
-There are some settings that needs to be adjust/increased, based on the useage of your nextcloud.
+There are some settings that needs to be adjust/increased, based on the useage and resources of your nextcloud.
 
 ```
 # /etc/php/7.4/fpm/pool.d/www.conf
