@@ -56,7 +56,7 @@ That might be also sufficient for this installation role. However, **the recomme
     ubuntu_nextcloud_user: some_ssh_user
     ubuntu_nextcloud_user_ssh_key_location: https://github.com/markuman.keys
     
-    nextcloud_fqdn: my.cloud.tld
+    nextcloud_fqdn: "{{ inventory_hostname }}"
     lets_encrypt_mail: my@cloud.tdl
     
     mariadb_root_password: some_random_mysql_root_pws
