@@ -6,6 +6,6 @@ Disable or enable Nextcloud Users.
 ```yml
 - name: disable someuser
   markuman.nextcloud.user:
-  	username: someuser
+    username: someuser
     state: disable
 ```
