@@ -22,7 +22,7 @@ Every module and plugin supports the following parameters for authentication and
       ssl_mode: skip
 ```
 
-However, `host`, `user` and `api_token` can also be set via ENV variable.
+Every parameter can also be set via an ENV variable.
 
 | **Ansible Parameter** | **ENV Variable** |
 | --- | --- |
