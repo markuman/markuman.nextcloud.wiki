@@ -7,5 +7,5 @@ Disable or enable Nextcloud Users.
 - name: disable someuser
   markuman.nextcloud.user:
     username: someuser
-    state: disable
+    enable: no
 ```
