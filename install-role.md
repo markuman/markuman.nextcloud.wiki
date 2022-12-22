@@ -4,7 +4,7 @@
 | Collection Version | Supported OS | Nextcloud Version | EOL |
 | --- | --- | --- | --- |
 | 9 | Ubuntu 20.04 | 23 | 2022.12 |
-| 10 | Ubuntu 22.04 | >= 24 | TBA |
+| 10 | Ubuntu 22.04 | >= 25 | TBA |
 
 
 This ansible installation role supports only Ubuntu 20.04 LTS atm.  
@@ -49,47 +49,43 @@ That might be also sufficient for this installation role. However, **the recomme
 
 ```yml
 ---
-- hosts: my.cloud.tld
+- hosts: some.nextcloud.domain
   become: yes
 
   vars:
-    ubuntu_nextcloud_user: some_ssh_user
+    ubuntu_nextcloud_user: ubuntu
     ubuntu_nextcloud_user_ssh_key_location: https://github.com/markuman.keys
-    
+
     nextcloud_fqdn: "{{ inventory_hostname }}"
-    lets_encrypt_mail: my@cloud.tdl
-    
+    lets_encrypt_mail: git@osuv.de
+
     mariadb_root_password: some_random_mysql_root_pws
     nextcloud_db_password: some_random_nextcloud_database_password
-    
+
     nextcloud_admin_user: admin
     nextcloud_admin_password: some_strong_password
 
   roles:
     - markuman.nextcloud.nextcloud
+
 ```
 
-### settings based on usage
+### `install_media`
+
+_Added in 10.1.0_  
+
+
+If `install_media: yes`, the collection will install and configure
+* recognize
+* memories
+* previewgenerator
+* richdocuments (_nextcloud office_)
+* richdocumentscode (_nextcloud office_)
+
+# defaults
 
 There are some settings that needs to be adjust/increased, based on the useage and resources of your nextcloud.
 
-```
-# /etc/php/7.4/fpm/pool.d/www.conf
-pm.max_children = 120
-pm.start_servers = 12
-pm.min_spare_servers = 6
-pm.max_spare_servers = 18
-
-# /etc/php/7.4/fpm/php.ini
-opcache.interned_strings_buffer=16
-
-# /etc/mysql/mariadb.conf.d/50-server.cnf
-innodb_buffer_pool_size = 512M
-```
-
-However, you can start with the roles defaults in increase it by time if necessary.
-
-# Summary
 
 ## Firewall Settings
 
@@ -113,7 +109,7 @@ However, you can start with the roles defaults in increase it by time if necessa
 | `ubuntu_nextcloud_user` | yes | |
 | `ubuntu_nextcloud_user_ssh_key_location` | yes | |
 | `nextcloud_fqdn` | yes | |
-| `install_talk` | no | `yes` |
+| `install_talk` | no | yes |
 | `lets_encrypt_mail` | yes | |
 | `mariadb_root_password` | yes | |
 | `nextcloud_db_password` | yes | |
@@ -125,3 +121,4 @@ However, you can start with the roles defaults in increase it by time if necessa
 | `php_fpm.max_spare_servers` | no | 18 |
 | `opcache.interned_strings_buffer`| no | 16 |
 | `innodb_buffer_pool_size` | no | 512M |
+| `install_media` | no | yes |
