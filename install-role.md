@@ -19,7 +19,7 @@ And it does even more:
 * setup letsencrypt with TLSv1.3 in caddy
 * configured smooth preview settings for nextcloud gallery app and preview generator
 * installs and enables bruteforce protection out of the box
-* setup nextcloud talk with coturn
+* setup nextcloud talk
 
 ###### out of scope
 
