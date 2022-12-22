@@ -4,7 +4,8 @@
 | Collection Version | Supported OS | Nextcloud Version | EOL |
 | --- | --- | --- | --- |
 | 9 | Ubuntu 20.04 | 23 | 2022.12 |
-| 10 | Ubuntu 22.04 | >= 25 | TBA |
+| 10 | Ubuntu 22.04 | >= 25 | 2024.12 |
+| 11 | Ubuntu 24.04 | _TBA_ | 2026.12 |
 
 
 This ansible installation role supports only Ubuntu 20.04 LTS atm.  
