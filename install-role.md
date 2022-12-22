@@ -8,7 +8,7 @@
 | 11 | Ubuntu 24.04 | _TBA_ | 2026.12 |
 
 
-This ansible installation role supports only Ubuntu 20.04 LTS atm.  
+This ansible installation role supports only Ubuntu LTS.  
 Furthermore it depends on ansible [`devsec.hardening`](https://github.com/dev-sec/ansible-collection-hardening) collection that is applied on
 * ssh
 * os
