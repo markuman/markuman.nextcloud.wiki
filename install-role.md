@@ -40,7 +40,8 @@ That might be also sufficient for this installation role. However, **the recomme
 * \>= 1 Core
 * \>= 2 GB Mempry
 
-...the more the better ;)
+...the more the better ;)  
+Note that `innodb_buffer_pool_size` value of mariadb is set to 1/4 of the available memory, but at least to 512M.
 
 
 #### example
