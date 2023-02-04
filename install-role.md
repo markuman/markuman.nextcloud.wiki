@@ -4,8 +4,7 @@
 | Collection Version | Supported OS | Nextcloud Version | EOL |
 | --- | --- | --- | --- |
 | 9 | Ubuntu 20.04 | 23 | 2022.12 |
-| 10 | Ubuntu 22.04 | >= 25 | 2024.12 |
-| 11 | Ubuntu 24.04 | _TBA_ | 2026.12 |
+| >= 10 | Ubuntu 22.04 | >= 25 | 2024.12 |
 
 
 This ansible installation role supports only Ubuntu LTS.  
@@ -19,8 +18,7 @@ And it does even more:
 * setup ufw
 * setup letsencrypt with TLSv1.3 in caddy
 * configured smooth preview settings for nextcloud gallery app and preview generator
-* installs and enables bruteforce protection out of the box
-* setup nextcloud talk
+* ...
 
 ###### out of scope
 
@@ -105,21 +103,22 @@ There are some settings that needs to be adjust/increased, based on the useage a
 
 ## Role Variables
 
-| Variale Name | Required | Default Value |
-| --- | --- | --- |
-| `ubuntu_nextcloud_user` | yes | |
-| `ubuntu_nextcloud_user_ssh_key_location` | yes | |
-| `nextcloud_fqdn` | yes | |
-| `install_talk` | no | yes |
-| `lets_encrypt_mail` | yes | |
-| `mariadb_root_password` | yes | |
-| `nextcloud_db_password` | yes | |
-| `nextcloud_admin_user` | yes | |
-| `nextcloud_admin_password` | yes | |
-| `php_fpm.max_children`| no | 120 |
-| `php_fpm.start_servers` | no | 12 |
-| `php_fpm.min_spare_servers` | no | 6 |
-| `php_fpm.max_spare_servers` | no | 18 |
-| `opcache.interned_strings_buffer`| no | 16 |
-| `innodb_buffer_pool_size` | no | 512M |
-| `install_media` | no | yes |
+| Variale Name | Required | Default Value | version_added
+| --- | --- | --- | --- |
+| `ubuntu_nextcloud_user` | yes | | |
+| `ubuntu_nextcloud_user_ssh_key_location` | yes | | |
+| `nextcloud_fqdn` | yes | | |
+| `install_talk` | no | yes | |
+| `lets_encrypt_mail` | yes | | |
+| `mariadb_root_password` | yes | | |
+| `nextcloud_db_password` | yes | | |
+| `nextcloud_admin_user` | yes | | |
+| `nextcloud_admin_password` | yes | | |
+| `php_fpm.max_children`| no | 120 | |
+| `php_fpm.start_servers` | no | 12 | |
+| `php_fpm.min_spare_servers` | no | 6 | |
+| `php_fpm.max_spare_servers` | no | 18 | |
+| `opcache.interned_strings_buffer`| no | 16 | |
+| `innodb_buffer_pool_size` | no | 512M | |
+| `install_media` | no | yes | 10.1.0 |
+| remove_dead_authtokens_after_days
