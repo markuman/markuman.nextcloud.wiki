@@ -121,4 +121,4 @@ There are some settings that needs to be adjust/increased, based on the useage a
 | `opcache.interned_strings_buffer`| no | 16 | |
 | `innodb_buffer_pool_size` | no | 512M | |
 | `install_media` | no | yes | 10.1.0 |
-| remove_dead_authtokens_after_days | no | 21 | 11.1.0 |
+| `remove_dead_authtokens_after_days | no | 21 | 11.1.0 |
