@@ -30,7 +30,9 @@ This role does not cover
 ### requirements
 
 * ansible >= 2.9.10
-* `devsec.hardening` collection
+* collection dependencies
+  * devsec.hardening
+  * community.mysql
 
 **hardware recommendations**
 
