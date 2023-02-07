@@ -122,6 +122,6 @@ There are some settings that needs to be adjust/increased, based on the useage a
 | `php_fpm.min_spare_servers` | no | 6 | |
 | `php_fpm.max_spare_servers` | no | 18 | |
 | `opcache.interned_strings_buffer`| no | 16 | |
-| `innodb_buffer_pool_size` | no | greate value of `ansible_memtotal_mb/4` or 512M | before 11.1.0 it was fixed to 512M |
+| `innodb_buffer_pool_size` | no | 512M |  |
 | `install_media` | no | yes | 10.1.0 |
 | `remove_dead_authtokens_after_days` | no | 21 | 11.1.0 |
