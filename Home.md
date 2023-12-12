@@ -4,7 +4,8 @@
     * install, maintain and administrate the nextcloud installation
     * ssh required
 * `markuman.nextcloud` modules and lookup plugins 
-    * bring up your nextcloud usage to the next level 🚀 - devops and automation
+    * bring up your nextcloud usage to the next level 🚀 
+    * devops and automation
     * ssh not required
 
 ## Install
