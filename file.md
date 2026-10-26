@@ -1,63 +1,48 @@
 ## `markuman.nextcloud.file`
 
+Download, upload and delete files with WebDAV. Supports check mode.
 
-The `file` module supports also `access_token` as an alias for `api_token`, to be closer on ansible S3 module.  
-The `file` module supports also `check_mode: yes` parameter.
-
-**overwrite:** parameter is handling what happen when the file already exist.
-
-`overwrite: always` is the default!
-
-| `overwrite` parameter value | desc |
+| option | |
 | --- | --- |
-| always | The file in destination will always be overwritten |
-| different | The file in destination will be overwritten when the md5sum differs from source |
-| different_size | The file in destination will be overwritten when its size differs from source |
-| never | The file in destination will never be overwritten |
+| `mode` | `get`, `put` or `delete` |
+| `source` / `src` | `get`, `delete`: path in nextcloud. `put`: local file |
+| `destination` / `dest` | `get`: local file. `put`: path in nextcloud |
+| `overwrite` | what happens if the destination exists, see below. Aliases `force`, `overwritten` |
+| `delete_recursively` | required to delete a folder, default `false` |
 
+| `overwrite` | |
+| --- | --- |
+| `always` (default) | always transfer |
+| `never` | only transfer if the destination does not exist |
+| `different` | transfer if the sha256sum differs. The remote file is streamed to calculate it, so this costs a download |
+| `different_size` | transfer if the size differs |
 
-`different` is base on md5sum. In that case, the file will be downloaded, keep in memory for comparison and write to destination in case it's different.  
-Therefore it might be not practical for very large files!
+Downloads are streamed to disk and moved into place atomically. Uploads into a missing folder fail.
 
-
-**mode: get**
 ```yml
-- name: fetch file from nextcloud
+- name: download a file
   markuman.nextcloud.file:
     mode: get
-    src: anythingeverything.jpg
+    src: Photos/anythingeverything.jpg
     dest: /tmp/anythingeverything.jpg
-```
 
+- name: upload a file if it changed
+  markuman.nextcloud.file:
+    mode: put
+    src: /etc/hosts
+    dest: backup/hosts
+    overwrite: different
 
-**mode: delete**
-
-
-```yml
-- name: delete file on nextcloud
+- name: delete a file
   markuman.nextcloud.file:
     mode: delete
     src: bla.docx
-```
 
-To delete a folder (_recursively_), you can use the extra parameter `delete_recursively: yes` (default is `no`)
-
-```yml
-- name: delete file on nextcloud
+- name: delete a folder
   markuman.nextcloud.file:
     mode: delete
-    src: Photos
-    delete_recursively: yes
+    src: old_stuff
+    delete_recursively: true
 ```
 
-**mode: put**
-
-Available `overwrite` parameters for put mode are: `never`, `always`, `different_size`
-
-```yml
-- name: upload file on nextcloud
-  markuman.nextcloud.file:
-    mode: put
-    src: /tmp/testtt.jpg
-    dest: testtt.jpg
-```
+Returns `file` (`source`, `destination`, `mode`) and a human readable `message`.

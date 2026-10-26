@@ -1,22 +1,27 @@
-## lookup passwords
+## lookup `markuman.nextcloud.passwords`
 
+Read passwords of the [passwords app](https://apps.nextcloud.com/apps/passwords) by label.
 
-When `details=False`, only the password is returned.  
-When `details=True`, the entire object is returned.
+| option | |
+| --- | --- |
+| `_terms` | one or more labels |
+| `details` | `false` (default): only the password. `true`: the complete password object |
+| `cse_password` | password for client side encryption, requires `pysodium`. Env `NEXTCLOUD_CSE_PASSWORD` |
+
+Connection: options `host`, `user`, `api_token`, `ssl_mode` or the [env variables](Home#connection).
 
 ```yml
-- name: Retrieve only Password with label "Stackoverflow"
-  debug:
-    var: lookup('markuman.nextcloud.passwords', 'Stackoverflow' , host='nextcloud.tld', user='ansible', api_token='some-token', details=False)
-    
-- name: Retrieve password with details with label "Stackoverflow"
-  debug:
-    var: lookup('markuman.nextcloud.passwords', 'Stackoverflow', details=True)
-```
+- name: a password
+  ansible.builtin.debug:
+    msg: "{{ lookup('markuman.nextcloud.passwords', 'Stackoverflow') }}"
 
-Added in  11.0.0, E2EE is supportet.
+- name: with all details and explicit connection
+  ansible.builtin.debug:
+    msg: >-
+      {{ lookup('markuman.nextcloud.passwords', 'Stackoverflow', details=true,
+                host='cloud.example.com', user='ansible', api_token=app_password) }}
 
-```
-- debug:
-        msg: "{{ lookup('markuman.nextcloud.passwords', 'ansible-test-01', cse_password='SuperSicher12345', host='nextcloud.com', user='myuser', api_token='mynextcloudpassword_or_api_token') }}"
+- name: client side encrypted password
+  ansible.builtin.debug:
+    msg: "{{ lookup('markuman.nextcloud.passwords', 'ansible-test-01', cse_password=cse_password) }}"
 ```
