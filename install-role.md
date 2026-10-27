@@ -3,7 +3,7 @@
 Installs Nextcloud on a dedicated **Debian 13 (trixie)** server:
 
 * php 8.4 (php-fpm), mariadb 11.8, redis (file locking)
-* nginx with ModSecurity v3 and the OWASP Core Rule Set, including the nextcloud exclusions
+* nginx with ModSecurity v3 and the OWASP Core Rule Set in blocking mode, including the nextcloud exclusions ([security](security))
 * let's encrypt certificates via certbot
 * coturn for talk
 * os and ssh hardening with [`devsec.hardening`](https://github.com/dev-sec/ansible-collection-hardening), ufw and fail2ban

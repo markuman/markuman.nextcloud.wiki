@@ -3,7 +3,7 @@
 Ansible collection for Nextcloud.
 
 * **modules and plugins** - automate your Nextcloud through its APIs, no ssh required
-* **[install role](install-role)** - set up Nextcloud on Debian 13 with nginx and ModSecurity, ssh required
+* **[install role](install-role)** - set up Nextcloud on Debian 13 with nginx and ModSecurity, ssh required. [security](security) explains why it is more paranoid than the rest
 
 ## Install
 
